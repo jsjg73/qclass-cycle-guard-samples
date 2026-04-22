@@ -1,0 +1,29 @@
+plugins {
+    id 'java'
+    id 'com.github.jsjg73.qclass-cycle-guard-plugin' version 'v0.3.1'
+}
+
+group = 'com.example'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    maven { url 'https://jitpack.io' }
+    mavenCentral()
+}
+
+dependencies {
+    // JPA 애노테이션
+    implementation 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+
+    // QueryDSL JPA (Q-class 런타임 지원)
+    implementation 'com.querydsl:querydsl-jpa:5.1.0:jakarta'
+
+    // QueryDSL APT (빌드 시 Q-class 생성)
+    annotationProcessor 'com.querydsl:querydsl-apt:5.1.0:jakarta'
+    annotationProcessor 'jakarta.persistence:jakarta.persistence-api:3.1.0'
+}
